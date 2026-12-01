@@ -349,7 +349,7 @@ export function startTour(root: HTMLElement): () => void {
     const DWELL = 5.5; // seconds at each stop once the panel is open
     const CAPTIONS = [
       'This is where it started: the products I’ve shipped, from Ring to RoboKiller, and the roles behind them.',
-      'Wilson Peak holds the things I build for fun and to learn, like résumés as products and games for my kids.',
+      'Wilson Peak holds the things I build for fun and to learn, like a visual resume, my skills as an RPG character, and games with my kid.',
       'Down in Navajo Basin is the studio I run, Rational Mind Studios, where I make small, useful software experiments.',
       'Mt. Wilson is the summit and the end of the route. If you got this far, say hello.',
     ];
