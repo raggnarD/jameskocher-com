@@ -8,7 +8,7 @@ import { asset } from '@/lib/asset';
 export const metadata = {
   title: 'My Work — James Kocher',
   description:
-    'Apps and platforms I’ve built and shipped: Ring, RoboKiller, TextKiller, SwitchUp, LocusNOC.',
+    'Apps and platforms I’ve built and shipped: Alexa Home Map, Ring, RoboKiller, TextKiller, SwitchUp, LocusNOC.',
 };
 
 export default function MyWorkPage() {
@@ -27,52 +27,54 @@ export default function MyWorkPage() {
           </Reveal>
         </section>
 
-        <section className="section pt-4 sm:pt-6">
-          <div className="mb-8">
-            <p className="eyebrow mb-3">On the way</p>
-            <h2 className="h-section">Coming soon</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {comingSoon.map((c, i) => (
-              <Reveal
-                as="article"
-                key={c.name}
-                delay={i * 60}
-                className="group relative overflow-hidden rounded-2xl border border-dashed border-ink-200 bg-surface"
-              >
-                <div className="aspect-[2/1] w-full overflow-hidden bg-white">
-                  <img
-                    src={asset(c.image)}
-                    alt={`${c.name} preview`}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <span className="mb-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium uppercase tracking-wide text-white">
-                    Coming soon
-                  </span>
-                  <h3 className="font-serif text-xl text-ink-900 tracking-tight mb-2">
-                    {c.name}
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-ink-700 mb-3">
-                    {c.blurb}
-                  </p>
-                  <p className="text-sm text-ink-600 italic mb-4">{c.eta}</p>
-                  {c.link && (
-                    <a
-                      href={c.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-accent hover:underline"
-                    >
-                      {c.link.label} →
-                    </a>
-                  )}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        {comingSoon.length > 0 && (
+          <section className="section pt-4 sm:pt-6">
+            <div className="mb-8">
+              <p className="eyebrow mb-3">On the way</p>
+              <h2 className="h-section">Coming soon</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {comingSoon.map((c, i) => (
+                <Reveal
+                  as="article"
+                  key={c.name}
+                  delay={i * 60}
+                  className="group relative overflow-hidden rounded-2xl border border-dashed border-ink-200 bg-surface"
+                >
+                  <div className="aspect-[2/1] w-full overflow-hidden bg-white">
+                    <img
+                      src={asset(c.image)}
+                      alt={`${c.name} preview`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <span className="mb-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium uppercase tracking-wide text-white">
+                      Coming soon
+                    </span>
+                    <h3 className="font-serif text-xl text-ink-900 tracking-tight mb-2">
+                      {c.name}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-ink-700 mb-3">
+                      {c.blurb}
+                    </p>
+                    <p className="text-sm text-ink-600 italic mb-4">{c.eta}</p>
+                    {c.link && (
+                      <a
+                        href={c.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-accent hover:underline"
+                      >
+                        {c.link.label} →
+                      </a>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="section pt-4 sm:pt-6">
           <div className="mb-8">
@@ -107,19 +109,32 @@ export default function MyWorkPage() {
                     <h3 className="font-serif text-xl text-ink-900 tracking-tight">
                       {a.name}
                     </h3>
+                    {a.isNew && (
+                      <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium uppercase tracking-wide text-white">
+                        New
+                      </span>
+                    )}
                   </div>
                   <p className="text-[15px] leading-relaxed text-ink-700 mb-3">
                     {a.blurb}
                   </p>
                   <p className="text-sm text-ink-600 italic mb-4">{a.scope}</p>
-                  <a
-                    href={a.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-accent hover:underline"
-                  >
-                    {a.link.label} →
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {[a.link, a.extraLink].map(
+                      (l) =>
+                        l && (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-accent hover:underline"
+                          >
+                            {l.label} →
+                          </a>
+                        ),
+                    )}
+                  </div>
                 </div>
               </Reveal>
             ))}

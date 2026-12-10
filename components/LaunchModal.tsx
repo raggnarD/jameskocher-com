@@ -235,17 +235,27 @@ export default function LaunchModal({
           </ul>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={l.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-            >
-              {l.cta.label}
-              <span aria-hidden>↗</span>
-              <span className="sr-only">(opens in new tab)</span>
-            </a>
+            {[l.appStore, l.cta].map(
+              (c, i) =>
+                c && (
+                  <a
+                    key={c.href}
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className={
+                      i === 0 || !l.appStore
+                        ? "inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                        : "inline-flex items-center gap-1.5 rounded-full border border-ink-200 px-5 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    }
+                  >
+                    {c.label}
+                    <span aria-hidden>↗</span>
+                    <span className="sr-only">(opens in new tab)</span>
+                  </a>
+                ),
+            )}
             <button
               type="button"
               onClick={onClose}

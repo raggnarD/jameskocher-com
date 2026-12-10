@@ -7,9 +7,30 @@ export type App = {
   image: string;
   icon?: string;
   link: { label: string; href: string };
+  /** Optional second link shown after `link`. */
+  extraLink?: { label: string; href: string };
+  /** Shows a "New" tag on the card. */
+  isNew?: boolean;
 };
 
 export const apps: App[] = [
+  {
+    name: 'Alexa Home Map',
+    blurb:
+      'An interactive 3D map of your home and property, with every connected device where it actually sits. Control lights, speakers and cameras right from the map.',
+    scope: 'Lead Mobile App Product Manager for the new app.',
+    image: '/assets/apps/alexa-home-map.png',
+    icon: '/assets/apps/icons/alexa-home-map.webp',
+    isNew: true,
+    link: {
+      label: 'App Store',
+      href: 'https://apps.apple.com/us/app/alexa-home-map/id6806414196',
+    },
+    extraLink: {
+      label: 'Read the announcement',
+      href: 'https://www.aboutamazon.com/news/devices/alexa-home-map-3d-smart-home-view',
+    },
+  },
   {
     name: 'Ring App',
     blurb:
@@ -91,19 +112,7 @@ export type ComingSoon = {
   link?: { label: string; href: string };
 };
 
-export const comingSoon: ComingSoon[] = [
-  {
-    name: 'Alexa Home Map',
-    blurb:
-      'An interactive 3D map of your home and property, with every connected device where it actually sits. Control lights, speakers and cameras right from the map.',
-    eta: 'Preview later in 2026 on iOS, the Alexa and Ring apps, and larger Echo Show devices.',
-    image: '/assets/highlights/alexa-home-map.jpg',
-    link: {
-      label: 'Read the announcement',
-      href: 'https://www.aboutamazon.com/news/devices/alexa-home-map-3d-smart-home-view',
-    },
-  },
-];
+export const comingSoon: ComingSoon[] = [];
 
 export const highlights: Highlight[] = [
   {

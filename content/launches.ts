@@ -32,15 +32,21 @@ export type Launch = {
   image: string;
   imageAlt: string;
   cta: { label: string; href: string };
+  /** Shown as the primary button, before `cta`. */
+  appStore?: { label: string; href: string };
   coverage: CoverageItem[];
 };
 
 export const homeMap: Launch = {
-  eyebrow: 'Just announced',
+  eyebrow: 'Launched',
   title: 'Alexa Home Map',
   role: 'I was the Lead Mobile App Product Manager for the new app.',
   image: '/assets/highlights/alexa-home-map.jpg',
   imageAlt: 'Alexa Home Map on three phones: 3D home map, device remote, and camera timeline',
+  appStore: {
+    label: 'Get it on the App Store',
+    href: 'https://apps.apple.com/us/app/alexa-home-map/id6806414196',
+  },
   cta: {
     label: 'Read my LinkedIn post',
     href: 'https://www.linkedin.com/posts/jameswkocher_amazing-to-see-my-teams-hard-work-on-alexa-ugcPost-7521200909251563520-kB1e/',
