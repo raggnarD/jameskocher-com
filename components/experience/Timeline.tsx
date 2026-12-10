@@ -7,6 +7,7 @@ import type {
   MediaItem,
 } from '@/content/experience';
 import { MediaThumb } from './MediaLightbox';
+import AwardsCard from './AwardsCard';
 
 export default function Timeline({ entries }: { entries: TimelineEntry[] }) {
   return (
@@ -93,6 +94,7 @@ function JobItem({ job }: { job: Job }) {
               </li>
             ))}
           </ul>
+          {job.awards && <AwardsCard awards={job.awards} />}
           <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-ink-700 max-w-readable">
             {job.bullets.map((b, i) => (
               <Reveal as="li" key={i} delay={i * 70} className="relative pl-5">

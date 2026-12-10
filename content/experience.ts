@@ -50,8 +50,20 @@ export type Job = {
   bullets: string[];
   /** Optional thumbnails shown under the year aside. */
   media?: MediaItem[];
+  /** Optional awards card shown above the bullets, linking to a page of
+   *  every award (e.g. the bundled /amazon-badges/ sub-site). */
+  awards?: Awards;
   /** Set on the most recent job to show a pulsing green dot. */
   current?: boolean;
+};
+
+export type Awards = {
+  count: number;
+  /** Short label under the count, e.g. "Amazon awards". */
+  label: string;
+  href: string;
+  /** A few sample badge images (120x30) shown in the card. */
+  samples: { src: string; alt: string }[];
 };
 
 /** Inline single-line timeline marker (e.g. Columbia degree). */
@@ -155,6 +167,19 @@ export const timeline: TimelineEntry[] = [
     aside: { from: '2022', to: 'Present' },
     mobileDate: 'Mar 2022 — Present',
     current: true,
+    awards: {
+      count: 156,
+      label: 'Amazon awards',
+      href: '/amazon-badges/',
+      samples: [
+        { src: '/amazon-badges/images/badge-003.jpg', alt: 'Kiro IDE' },
+        { src: '/amazon-badges/images/badge-025.jpg', alt: 'Tenets Pro' },
+        { src: '/amazon-badges/images/badge-027.jpg', alt: 'MLU Graduate' },
+        { src: '/amazon-badges/images/badge-038.jpg', alt: 'Climate Week 2023' },
+        { src: '/amazon-badges/images/badge-006.jpg', alt: 'Kiro IDE' },
+        { src: '/amazon-badges/images/badge-023.jpg', alt: 'Making Great Hiring Decisions' },
+      ],
+    },
     roles: [
       { title: 'Sr. Product Manager — Technical', years: '2023–Present' },
       { title: 'Product Manager — Technical', years: '2022–2023' },

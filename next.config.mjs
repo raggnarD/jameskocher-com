@@ -29,6 +29,14 @@ const nextConfig = {
             },
             { source: '/rpg-skills', destination: '/rpg-skills/index.html' },
             { source: '/rpg-skills/', destination: '/rpg-skills/index.html' },
+            {
+              source: '/amazon-badges',
+              destination: '/amazon-badges/index.html',
+            },
+            {
+              source: '/amazon-badges/',
+              destination: '/amazon-badges/index.html',
+            },
           ];
         },
       }
